@@ -172,3 +172,51 @@ Initialization, configuration and mode failures exit app_main(). Reset after cor
 idf.py -B build-fresh build
 idf.py -B build-fresh -p "$PORT" flash monitor
 ```
+
+
+## ESP-IDF Command Reference
+
+The following commands can be executed using the VS Code Command Palette
+(`Cmd + Shift + P` on macOS or `Ctrl + Shift + P` on Windows/Linux)
+or directly from an activated ESP-IDF terminal.
+
+| Action                   | VS Code Command                   | Terminal Command       |
+| ------------------------ | --------------------------------- | ---------------------- |
+| Build                    | ESP-IDF: Build your project       | `idf.py build`         |
+| Clean                    | ESP-IDF: Full Clean               | `idf.py fullclean`     |
+| Configure                | ESP-IDF: SDK Configuration Editor | `idf.py menuconfig`    |
+| Emulate                  | ESP-IDF: QEMU (if supported)      | `idf.py qemu monitor`  |
+| Select USB port          | ESP-IDF: Select Port to Use       | `ls /dev/cu.*`         |
+| Flash                    | ESP-IDF: Flash your project       | `idf.py flash`         |
+| Monitor                  | ESP-IDF: Monitor your device      | `idf.py monitor`       |
+| Build, flash and monitor | ESP-IDF: Build, Flash and Monitor | `idf.py flash monitor` |
+
+> **Note:** VS Code command names may vary slightly depending on the
+> installed ESP-IDF extension version. The USB port listing command
+> shown above is specific to macOS.
+
+### Activating the ESP-IDF Environment
+
+Before running terminal commands, ensure the ESP-IDF environment is activated.
+
+In VS Code, open the Command Palette and select:
+
+```text
+ESP-IDF: Open ESP-IDF Terminal
+```
+
+Alternatively, manually activate ESP-IDF v6.1.1 from a standard terminal:
+
+```bash
+source ~/.espressif/tools/activate_idf_v6.1.1.sh
+```
+
+Verify the active ESP-IDF version:
+
+```bash
+idf.py --version
+```
+
+### Exiting the Serial Monitor
+
+To exit the ESP-IDF serial monitor, press `Ctrl + ]`.
